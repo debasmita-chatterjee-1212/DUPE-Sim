@@ -18,6 +18,8 @@
   <xacro:arg name="lidar_beams" default="1024"/>
   <xacro:arg name="lidar_channels" default="16"/>
   <xacro:arg name="lidar_rate" default="10"/>
+  <xacro:arg name="slip_lon" default="0.0"/>
+  <xacro:arg name="slip_lat" default="0.0"/>
 
   <xacro:property name="name" value="$(arg name)"/>
   <xacro:property name="beams" value="$(arg lidar_beams)"/>
@@ -195,6 +197,24 @@
       <odom_topic>/model/${name}/odometry_ground_truth</odom_topic>
       <tf_topic>/model/${name}/pose_ground_truth</tf_topic>
       <dimensions>3</dimensions>
+    </plugin>
+
+    <!-- Wheel slip: unitless compliance (slip ratio per unit tangential/normal force).
+         0 = rigid grip. Normal force estimate: 12.5 kg robot, ~69% of weight on the two
+         drive wheels (caster takes the rest) -> ~42 N per wheel. -->
+    <plugin filename="gz-sim-wheel-slip-system" name="gz::sim::systems::WheelSlip">
+      <wheel link_name="left_wheel">
+        <slip_compliance_lateral>$(arg slip_lat)</slip_compliance_lateral>
+        <slip_compliance_longitudinal>$(arg slip_lon)</slip_compliance_longitudinal>
+        <wheel_normal_force>42</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
+      <wheel link_name="right_wheel">
+        <slip_compliance_lateral>$(arg slip_lat)</slip_compliance_lateral>
+        <slip_compliance_longitudinal>$(arg slip_lon)</slip_compliance_longitudinal>
+        <wheel_normal_force>42</wheel_normal_force>
+        <wheel_radius>${wheel_r}</wheel_radius>
+      </wheel>
     </plugin>
 
     <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">

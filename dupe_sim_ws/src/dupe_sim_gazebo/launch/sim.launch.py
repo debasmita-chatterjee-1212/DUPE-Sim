@@ -34,6 +34,8 @@ ARGS = [
     ("lidar_beams", "1024", "horizontal LiDAR samples"),
     ("lidar_channels", "16", "vertical LiDAR channels (1 = planar)"),
     ("lidar_rate", "10", "LiDAR rate (Hz)"),
+    ("slip_lon", "0.0", "longitudinal wheel slip compliance (0 = rigid grip)"),
+    ("slip_lat", "0.0", "lateral wheel slip compliance"),
     ("headless", "false", "true = no GUI (server only, headless rendering)"),
     ("log", "true", "run the ground-truth logger"),
     ("log_file", "", "CSV path; empty = ~/dupe_sim_logs/run_<timestamp>.csv"),
@@ -72,7 +74,8 @@ def launch_setup(context):
     desc = xacro.process_file(
         os.path.join(get_package_share_directory("dupe_sim_description"), "urdf", "ugv.urdf.xacro"),
         mappings={"name": robot, "lidar_beams": a["lidar_beams"],
-                  "lidar_channels": a["lidar_channels"], "lidar_rate": a["lidar_rate"]},
+                  "lidar_channels": a["lidar_channels"], "lidar_rate": a["lidar_rate"],
+                  "slip_lon": a["slip_lon"], "slip_lat": a["slip_lat"]},
     ).toxml()
 
     # 3. Bridge config for this robot
