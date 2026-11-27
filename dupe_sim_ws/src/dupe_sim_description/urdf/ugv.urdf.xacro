@@ -1,0 +1,205 @@
+<?xml version="1.0"?>
+<!--
+  DUPE-Sim differential-drive UGV.
+  Frames (after robot_state_publisher's frame_prefix "<name>/"):
+    <name>/base_footprint  ground-level frame, root
+    <name>/base_link       chassis centre, 0.15 m above ground
+    <name>/lidar_link      LiDAR, top of chassis
+    <name>/imu_link        IMU, chassis centre
+  Gazebo topics (bridged to ROS by dupe_sim_gazebo):
+    /model/<name>/cmd_vel                  drive command (in)
+    /model/<name>/odometry                 wheel odometry, drifts with slip (robot-facing)
+    /model/<name>/odometry_ground_truth    true 3D pose and twist (evaluator only)
+    /model/<name>/scan, /model/<name>/scan/points, /model/<name>/imu, /model/<name>/joint_states
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ugv">
+
+  <xacro:arg name="name" default="ugv_01"/>
+  <xacro:arg name="lidar_beams" default="1024"/>
+  <xacro:arg name="lidar_channels" default="16"/>
+  <xacro:arg name="lidar_rate" default="10"/>
+
+  <xacro:property name="name" value="$(arg name)"/>
+  <xacro:property name="beams" value="$(arg lidar_beams)"/>
+  <xacro:property name="channels" value="$(arg lidar_channels)"/>
+  <xacro:property name="rate" value="$(arg lidar_rate)"/>
+
+  <xacro:property name="chassis_l" value="0.6"/>
+  <xacro:property name="chassis_w" value="0.4"/>
+  <xacro:property name="chassis_h" value="0.2"/>
+  <xacro:property name="chassis_z" value="0.15"/>
+  <xacro:property name="wheel_r" value="0.1"/>
+  <xacro:property name="wheel_w" value="0.05"/>
+  <xacro:property name="wheel_sep" value="0.5"/>
+  <xacro:property name="wheel_x" value="0.1"/>
+  <xacro:property name="caster_r" value="0.05"/>
+
+  <!-- Root at ground level (REP 105) -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${chassis_z}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="10.0"/>
+      <inertia ixx="0.1667" ixy="0" ixz="0" iyy="0.3333" iyz="0" izz="0.4333"/>
+    </inertial>
+    <visual>
+      <geometry><box size="${chassis_l} ${chassis_w} ${chassis_h}"/></geometry>
+      <material name="dupe_blue"><color rgba="0.2 0.4 0.8 1"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="${chassis_l} ${chassis_w} ${chassis_h}"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Drive wheels: link z axis = wheel axle after the -90 deg roll -->
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <inertial>
+        <origin xyz="0 0 0"/>
+        <mass value="1.0"/>
+        <inertia ixx="0.00271" ixy="0" ixz="0" iyy="0.00271" iyz="0" izz="0.005"/>
+      </inertial>
+      <visual>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+        <material name="dupe_dark"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <collision>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+      </collision>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="${wheel_x} ${y} ${wheel_r - chassis_z}" rpy="${-pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel side="left" y="${wheel_sep/2}"/>
+  <xacro:wheel side="right" y="${-wheel_sep/2}"/>
+
+  <!-- Frictionless rear caster -->
+  <link name="caster">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+    <visual><geometry><sphere radius="${caster_r}"/></geometry></visual>
+    <collision><geometry><sphere radius="${caster_r}"/></geometry></collision>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster"/>
+    <origin xyz="-0.22 0 ${caster_r - chassis_z}"/>
+  </joint>
+  <gazebo reference="caster">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- Sensor frames -->
+  <link name="lidar_link">
+    <visual>
+      <geometry><cylinder radius="0.04" length="0.05"/></geometry>
+      <material name="dupe_dark"/>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.1 0 ${chassis_h/2 + 0.05}"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <!-- LiDAR: planar when channels = 1, otherwise +/- 15 degrees vertical -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>/model/${name}/scan</topic>
+      <gz_frame_id>${name}/lidar_link</gz_frame_id>
+      <update_rate>${rate}</update_rate>
+      <always_on>1</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>${beams}</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>${channels}</samples>
+            <resolution>1</resolution>
+            <xacro:if value="${int(channels) > 1}">
+              <min_angle>-0.2618</min_angle>
+              <max_angle>0.2618</max_angle>
+            </xacro:if>
+            <xacro:unless value="${int(channels) > 1}">
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </xacro:unless>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.15</min>
+          <max>20.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <topic>/model/${name}/imu</topic>
+      <gz_frame_id>${name}/imu_link</gz_frame_id>
+      <update_rate>100</update_rate>
+      <always_on>1</always_on>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <!-- Wheel odometry: what the robot believes (drifts when wheels slip) -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_sep}</wheel_separation>
+      <wheel_radius>${wheel_r}</wheel_radius>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>/model/${name}/cmd_vel</topic>
+      <odom_topic>/model/${name}/odometry</odom_topic>
+      <tf_topic>/model/${name}/tf</tf_topic>
+      <frame_id>${name}/odom</frame_id>
+      <child_frame_id>${name}/base_footprint</child_frame_id>
+    </plugin>
+
+    <!-- Ground truth: true 3D pose and twist, evaluator only -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>${name}/base_footprint</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/${name}/odometry_ground_truth</odom_topic>
+      <tf_topic>/model/${name}/pose_ground_truth</tf_topic>
+      <dimensions>3</dimensions>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/model/${name}/joint_states</topic>
+    </plugin>
+  </gazebo>
+
+</robot>

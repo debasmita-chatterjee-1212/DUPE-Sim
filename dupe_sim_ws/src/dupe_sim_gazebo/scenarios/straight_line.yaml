@@ -1,0 +1,7 @@
+# Straight run at constant speed: the simplest check of drive, odometry and logging.
+name: straight_line
+duration: 30.0
+segments:
+  - {t: 0.0,  v: 0.0, w: 0.0}
+  - {t: 2.0,  v: 0.5, w: 0.0}
+  - {t: 27.0, v: 0.0, w: 0.0}

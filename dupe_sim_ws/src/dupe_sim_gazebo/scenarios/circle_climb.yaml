@@ -1,0 +1,11 @@
+# Drive off the flat spawn pad, curve onto the slopes in both directions, stop.
+# Exercises: straight driving, turning, climbing (roll and pitch), wheel-odometry drift.
+name: circle_climb
+duration: 60.0
+segments:
+  - {t: 0.0,  v: 0.0, w: 0.0}    # settle
+  - {t: 2.0,  v: 0.5, w: 0.0}    # straight off the pad
+  - {t: 10.0, v: 0.5, w: 0.3}    # left curve
+  - {t: 30.0, v: 0.6, w: -0.2}   # right curve, faster
+  - {t: 50.0, v: 0.4, w: 0.0}    # straight
+  - {t: 57.0, v: 0.0, w: 0.0}    # stop
