@@ -26,7 +26,7 @@
         <collision name="collision">
           <geometry>
             <heightmap>
-              <uri>file:///home/debuc/projects/dupe_sim/experiments/gate1/terrain_257_s7.png</uri>
+              <uri>file:///home/debuc/projects/dupe_sim/experiments/gate1/terrain_513_s7.png</uri>
               <size>64.0 64.0 3.0</size>
               <pos>0 0 0</pos>
             </heightmap>
@@ -41,7 +41,7 @@
                 <normal>file:///home/debuc/projects/dupe_sim/experiments/gate1/tex_normal.png</normal>
                 <size>4</size>
               </texture>
-              <uri>file:///home/debuc/projects/dupe_sim/experiments/gate1/terrain_257_s7.png</uri>
+              <uri>file:///home/debuc/projects/dupe_sim/experiments/gate1/terrain_513_s7.png</uri>
               <size>64.0 64.0 3.0</size>
               <pos>0 0 0</pos>
             </heightmap>
@@ -67,14 +67,14 @@
         <sensor name="lidar" type="gpu_lidar">
           <pose>0.1 0 0.15 0 0 0</pose>
           <topic>scan</topic>
-          <update_rate>10</update_rate>
+          <update_rate>20</update_rate>
           <always_on>1</always_on>
           <visualize>false</visualize>
           <lidar>
             <scan>
-              <horizontal><samples>360</samples><resolution>1</resolution>
+              <horizontal><samples>1024</samples><resolution>1</resolution>
                 <min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal>
-              <vertical><samples>16</samples><resolution>1</resolution><min_angle>-0.2618</min_angle><max_angle>0.2618</max_angle></vertical>
+              <vertical><samples>32</samples><resolution>1</resolution><min_angle>-0.2618</min_angle><max_angle>0.2618</max_angle></vertical>
             </scan>
             <range><min>0.15</min><max>20.0</max><resolution>0.01</resolution></range>
           </lidar>

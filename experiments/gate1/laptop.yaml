@@ -1,15 +1,15 @@
 # Gate 1 result: richest config with mean RTF >= 0.80
 lidar:
-  horizontal_beams: 360
-  vertical_channels: 16
-  rate_hz: 10
+  horizontal_beams: 1024
+  vertical_channels: 32
+  rate_hz: 20
 terrain:
-  heightmap_px: 257
+  heightmap_px: 513
   size_xy_m: 64
   size_z_m: 3
 physics:
   max_step_size_s: 0.004
 measured:
   rtf_mean: 0.999
-  cpu_pct_all_cores: 1.2
-  ram_added_mb: 237
+  cpu_pct_all_cores: 1.4
+  ram_added_mb: 277

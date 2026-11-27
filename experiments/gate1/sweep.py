@@ -151,6 +151,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--quick", action="store_true", help="4 configs instead of 32")
+    p.add_argument("--stress", action="store_true",
+                   help="16 heavier configs to find the laptop's limit (about 15 min)")
     p.add_argument("--warmup", type=float, default=10.0, help="s before measuring")
     p.add_argument("--window", type=float, default=30.0, help="s of measurement")
     p.add_argument("--threshold", type=float, default=0.8, help="minimum mean RTF")
@@ -160,7 +162,10 @@ def main():
                    help="use if --headless-rendering (EGL) fails on your graphics driver")
     a = p.parse_args()
 
-    if a.quick:
+    if a.stress:
+        grid = dict(beams=[360, 1024], vch=[16, 32], rate=[10, 20], hm=[257, 513],
+                    step=[0.004])
+    elif a.quick:
         grid = dict(beams=[360], vch=[1, 16], rate=[10], hm=[129, 257], step=[0.004])
     else:
         grid = dict(beams=[180, 360], vch=[1, 16], rate=[5, 10], hm=[129, 257],
