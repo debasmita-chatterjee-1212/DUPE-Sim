@@ -1,0 +1,5 @@
+beams,vch,rate,hm,step,rtf_mean,rtf_min,cpu_pct_all_cores,ram_added_mb,lidar_publishing,robot_moved_m,samples
+360,1,10,129,0.004,0.998,0.844,2.0,245.0,True,3.75,296
+360,1,10,257,0.004,0.994,0.817,9.9,241.0,True,3.76,295
+360,16,10,129,0.004,0.998,0.911,11.2,258.0,True,3.76,294
+360,16,10,257,0.004,0.999,0.921,1.2,237.0,True,3.74,297
