@@ -7,3 +7,10 @@ notes:
   - Stress 1024x32 @ 20 Hz kept RTF 1.0 but the LiDAR delivered only ~12 Hz (frames skipped)
   - Full point clouds must be processed in C++; Python ROS nodes cannot keep up with them
   - export GALLIUM_DRIVER=d3d12 is required (otherwise llvmpipe software rendering)
+middleware:
+  rmw: rmw_cyclonedds_cpp   # required: Fast DDS fragments 524 kB clouds -> 7-8 Hz; Cyclone -> 10.00 Hz
+weeks_2_3_gate:             # closed 2026-11-27
+  bridge_cloud_rate_hz: 10.00
+  imu_rate_hz: 100.0
+  repeatability_cm: 0.0
+  roll_pitch_max_deg: [13.1, 24.1]
