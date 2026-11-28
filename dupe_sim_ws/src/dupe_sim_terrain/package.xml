@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>dupe_sim_terrain</name>
+  <version>0.2.0</version>
+  <description>DUPE-Sim terrain dynamics: gz-sim system that sets per-wheel slip from terrain classes and time-varying wetness.</description>
+  <maintainer email="debasmita@example.com">Debasmita Chatterjee</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

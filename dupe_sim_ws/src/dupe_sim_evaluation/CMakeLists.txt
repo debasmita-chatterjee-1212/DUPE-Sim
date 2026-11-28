@@ -23,6 +23,8 @@ install(TARGETS gt_logger topic_rate DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS
   scripts/summarize_run.py
   scripts/compare_runs.py
+  scripts/calibrate_slip.py
+  scripts/terrain_timeline.py
   DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

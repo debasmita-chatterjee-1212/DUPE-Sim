@@ -1,0 +1,8 @@
+# Calibration: drive straight up the ramp at constant speed (use with world:=ramp).
+# The ramp starts 3 m ahead; at 0.4 m/s the robot is on it from about t = 9.5 s.
+name: ramp_climb
+duration: 50.0
+segments:
+  - {t: 0.0,  v: 0.0, w: 0.0}
+  - {t: 2.0,  v: 0.4, w: 0.0}
+  - {t: 48.0, v: 0.0, w: 0.0}

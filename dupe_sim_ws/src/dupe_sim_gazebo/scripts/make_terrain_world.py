@@ -24,7 +24,7 @@ def ensure_textures(folder):
     return diffuse, normal
 
 
-def world_sdf(world_name, hm, size_xy, size_z, step, render_engine):
+def world_sdf(world_name, hm, size_xy, size_z, step, render_engine, extra_xml=""):
     diffuse, normal = ensure_textures(os.path.dirname(hm))
     return f"""<?xml version="1.0"?>
 <sdf version="1.9">
@@ -77,6 +77,7 @@ def world_sdf(world_name, hm, size_xy, size_z, step, render_engine):
         </visual>
       </link>
     </model>
+{extra_xml}
   </world>
 </sdf>
 """
@@ -93,6 +94,7 @@ def main():
     p.add_argument("--step", type=float, default=0.004)
     p.add_argument("--render-engine", default="ogre2")
     p.add_argument("--world-name", default="dupe_terrain")
+    p.add_argument("--extra-xml", default="", help="file whose XML is inserted into <world>")
     p.add_argument("--out", required=True, help="world .sdf path")
     a = p.parse_args()
 
@@ -101,8 +103,9 @@ def main():
     hm = os.path.join(folder, f"terrain_{a.size}_s{a.seed}.png")
     if not os.path.exists(hm):
         write_png(hm, make_heightmap(a.size, a.seed, a.roughness, a.size_xy, a.pad_radius))
+    extra = open(a.extra_xml).read() if a.extra_xml else ""
     with open(a.out, "w") as f:
-        f.write(world_sdf(a.world_name, hm, a.size_xy, a.size_z, a.step, a.render_engine))
+        f.write(world_sdf(a.world_name, hm, a.size_xy, a.size_z, a.step, a.render_engine, extra))
     print(f"world: {a.out}")
 
 

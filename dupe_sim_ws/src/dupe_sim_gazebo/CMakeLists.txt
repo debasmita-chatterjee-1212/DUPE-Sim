@@ -7,6 +7,7 @@ install(DIRECTORY launch config scenarios DESTINATION share/${PROJECT_NAME})
 install(PROGRAMS
   scripts/scenario_driver.py
   scripts/make_terrain_world.py
+  scripts/make_ramp_world.py
   scripts/gen_heightmap.py
   DESTINATION lib/${PROJECT_NAME})
 
