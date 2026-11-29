@@ -24,6 +24,7 @@ install(PROGRAMS
   scripts/summarize_run.py
   scripts/compare_runs.py
   scripts/calibrate_slip.py
+  scripts/calibrate_lateral.py
   scripts/terrain_timeline.py
   DESTINATION lib/${PROJECT_NAME})
 

@@ -5,6 +5,7 @@ Examples
   ros2 launch dupe_sim_gazebo sim.launch.py headless:=true           # batch run
   ros2 launch dupe_sim_gazebo sim.launch.py scenario:=rain_onset     # traction changes mid-run
   ros2 launch dupe_sim_gazebo sim.launch.py world:=ramp ramp_deg:=10 scenario:=ramp_climb
+  ros2 launch dupe_sim_gazebo sim.launch.py world:=side_slope ramp_deg:=10 scenario:=side_traverse
   ros2 launch dupe_sim_gazebo sim.launch.py scenario:=none           # drive it yourself
 
 The world starts PAUSED; the scenario driver unpauses it once everything is ready, runs
@@ -14,6 +15,7 @@ If the scenario file has a `terrain:` section, the terrain-dynamics plugin is ad
 world: it sets each wheel's slip from the terrain class under it and the wetness at that
 time. Without one, the wheels keep the slip_lon / slip_lat launch values.
 """
+import math
 import os
 import subprocess
 import time
@@ -34,8 +36,9 @@ ARGS = [
     ("robot", "ugv_01", "robot / model name (also the ROS namespace)"),
     ("scenario", "circle_climb", "scenario name in dupe_sim_gazebo/scenarios, a .yaml path, "
                                  "or 'none' to drive manually"),
-    ("world", "terrain", "terrain = hilly heightmap, ramp = flat ground + one ramp"),
-    ("ramp_deg", "10", "ramp slope (deg) when world:=ramp; 0 = flat"),
+    ("world", "terrain", "terrain = hilly heightmap, ramp = flat ground + one ramp, "
+                         "side_slope = drive across a slope that rises to the left"),
+    ("ramp_deg", "10", "slope (deg) for world:=ramp or world:=side_slope; 0 = flat"),
     ("seed", "7", "terrain seed"),
     ("terrain_px", "513", "heightmap resolution, 2^k + 1"),
     ("size_xy", "64.0", "terrain width (m)"),
@@ -147,12 +150,17 @@ def launch_setup(context):
 
     # 2. World
     tag = os.path.splitext(os.path.basename(scenario_path))[0] if scenario_path else "none"
-    if a["world"] == "ramp":
-        world = os.path.join(work, f"world_ramp{a['ramp_deg']}_{tag}.sdf")
+    spawn_roll = 0.0
+    if a["world"] in ("ramp", "side_slope"):
+        side = a["world"] == "side_slope"
+        world = os.path.join(work, f"world_{a['world']}{a['ramp_deg']}_{tag}.sdf")
         subprocess.run(["python3", os.path.join(lib, "make_ramp_world.py"),
                         "--slope", a["ramp_deg"], "--step", a["step"], "--world-name", WORLD,
-                        "--extra-xml", extra_path, "--out", world], check=True)
+                        "--extra-xml", extra_path, "--out", world] + (["--side"] if side else []),
+                       check=True)
         spawn_z = 0.05
+        if side:
+            spawn_roll = math.radians(float(a["ramp_deg"]))  # sit flat on the tilted plate
     elif a["world"] == "terrain":
         world = os.path.join(work, f"world_{a['terrain_px']}_s{a['seed']}_{tag}.sdf")
         subprocess.run(["python3", os.path.join(lib, "make_terrain_world.py"),
@@ -162,7 +170,7 @@ def launch_setup(context):
                         "--extra-xml", extra_path, "--out", world], check=True)
         spawn_z = PAD_LEVEL * float(a["size_z"]) + 0.05
     else:
-        raise ValueError(f"world must be 'terrain' or 'ramp', got '{a['world']}'")
+        raise ValueError(f"world must be 'terrain', 'ramp' or 'side_slope', got '{a['world']}'")
 
     # 3. Robot description
     desc = xacro.process_file(
@@ -196,7 +204,7 @@ def launch_setup(context):
                           "frame_prefix": f"{robot}/"}]),
         Node(package="ros_gz_sim", executable="create", output="screen",
              arguments=["-world", WORLD, "-topic", f"/{robot}/robot_description",
-                        "-name", robot, "-z", f"{spawn_z:.3f}"]),
+                        "-name", robot, "-z", f"{spawn_z:.3f}", "-R", f"{spawn_roll:.6f}"]),
         Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen",
              parameters=[{"config_file": bridge_yaml, "use_sim_time": True}]),
     ]

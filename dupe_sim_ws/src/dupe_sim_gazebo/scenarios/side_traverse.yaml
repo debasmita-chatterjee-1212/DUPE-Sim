@@ -1,0 +1,8 @@
+# Lateral calibration: drive straight along +x across a side slope (use with world:=side_slope).
+# Gravity pushes the robot sideways (downhill, -y); lateral wheel slip shows up as a crab angle.
+name: side_traverse
+duration: 45.0
+segments:
+  - {t: 0.0,  v: 0.0, w: 0.0}
+  - {t: 2.0,  v: 0.4, w: 0.0}
+  - {t: 43.0, v: 0.0, w: 0.0}

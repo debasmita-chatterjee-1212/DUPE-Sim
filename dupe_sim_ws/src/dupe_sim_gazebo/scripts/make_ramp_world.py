@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write a calibration world: flat ground plus one straight ramp of a given slope.
+"""Write a calibration world: flat ground plus one straight ramp (or a side slope).
 
 The robot spawns at the origin facing +x; the ramp's top surface starts at ground level at
 x = ramp_start and rises along +x. Used by calibrate_slip.py to measure slip versus slope
@@ -9,11 +9,38 @@ import argparse
 import math
 
 
+def side_slope_xml(slope_deg, x_min=-5.0, x_max=25.0, width=14.0, thickness=0.4):
+    """A wide plate tilted about the x axis: driving along +x, the ground rises to the left
+    (+y) by slope_deg. Its top surface passes through the origin, where the robot spawns."""
+    th = math.radians(slope_deg)
+    length = x_max - x_min
+    cx = 0.5 * (x_min + x_max)
+    # top surface through the origin: centre = -(thickness/2) * surface normal
+    cy = 0.5 * thickness * math.sin(th)
+    cz = -0.5 * thickness * math.cos(th)
+    return f"""
+    <model name="side_slope">
+      <static>true</static>
+      <pose>{cx:.4f} {cy:.4f} {cz:.4f} {th:.6f} 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>{length} {width} {thickness}</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>{length} {width} {thickness}</size></box></geometry>
+          <material><diffuse>0.5 0.55 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>"""
+
+
 def ramp_world_sdf(world_name, slope_deg, step, render_engine, extra_xml="",
-                   ramp_start=3.0, length=14.0, width=4.0, thickness=0.4):
+                   ramp_start=3.0, length=14.0, width=4.0, thickness=0.4, side=False):
     th = math.radians(slope_deg)
     ramp = ""
-    if slope_deg > 0:
+    if side:
+        ramp = side_slope_xml(slope_deg)
+    elif slope_deg > 0:
         # midpoint of the top surface, then move half a thickness along the inward normal
         mx = ramp_start + 0.5 * length * math.cos(th)
         mz = 0.5 * length * math.sin(th)
@@ -77,6 +104,8 @@ def ramp_world_sdf(world_name, slope_deg, step, render_engine, extra_xml="",
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--slope", type=float, default=10.0, help="ramp slope in degrees (0 = flat)")
+    p.add_argument("--side", action="store_true",
+                   help="side slope instead of a ramp: drive across it, the ground rises to the left")
     p.add_argument("--step", type=float, default=0.004)
     p.add_argument("--render-engine", default="ogre2")
     p.add_argument("--world-name", default="dupe_terrain")
@@ -85,7 +114,8 @@ def main():
     a = p.parse_args()
     extra = open(a.extra_xml).read() if a.extra_xml else ""
     with open(a.out, "w") as f:
-        f.write(ramp_world_sdf(a.world_name, a.slope, a.step, a.render_engine, extra))
+        f.write(ramp_world_sdf(a.world_name, a.slope, a.step, a.render_engine, extra,
+                               side=a.side))
     print(f"world: {a.out}")
 
 

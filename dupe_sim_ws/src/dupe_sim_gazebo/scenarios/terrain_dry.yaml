@@ -2,7 +2,9 @@
 # Run both with the same seed: the difference isolates the effect of the rain.
 #
 # Class values are slip compliance [longitudinal, lateral], dry and fully wet.
-# PLACEHOLDERS until calibrate_slip.py has produced the measured table.
+# Calibrated 2026-11-29: slip = 1.46 * c * sin(slope) for both directions, so
+# c = target slip at 10 deg / 0.253. Targets at 10 deg (dry -> wet):
+#   gravel 2% -> 8%, grass 5% -> 25%, mud 25% -> 50%  (see docs/calibration.md)
 name: terrain_dry
 duration: 60.0
 segments:
@@ -15,9 +17,9 @@ segments:
 terrain:
   base_class: gravel
   classes:
-    gravel: {dry: [0.05, 0.05], wet: [0.4, 0.4]}
-    grass:  {dry: [0.2, 0.2],   wet: [1.0, 0.8]}
-    mud:    {dry: [1.0, 0.8],   wet: [2.5, 2.0]}
+    gravel: {dry: [0.08, 0.08], wet: [0.32, 0.32]}
+    grass:  {dry: [0.20, 0.20], wet: [1.00, 1.00]}
+    mud:    {dry: [1.00, 1.00], wet: [2.00, 2.00]}
   regions:
     - {class: grass, shape: rect, min: [4.0, -32.0], max: [32.0, 32.0]}   # east of x = 4 m
     - {class: mud,   shape: circle, center: [-6.0, 8.0], radius: 5.0}
