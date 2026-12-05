@@ -63,7 +63,7 @@ Watch: `scenario:=nav_agents_rain exit_on_finish:=false` (GUI), then `rviz2` wit
 `ugv_01/emap`: Path `/ugv_01/mppi_path`, MarkerArray `/ugv_01/tracks`, PointCloud2
 `/ugv_01/elevation_map`.
 
-## Gazebo round 1 (2026-11-29, WIO localisation)
+## Gazebo round 1 ( WIO localisation)
 
 | run | true goals | believed | miss@goal | path | speed | clear | max roll / pitch | >15 deg | stuck |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ failures can be separated from localisation failures; `nav_eval` now prints `loc
 (own-pose error / path) and `--detail` per leg (miss, closest approach, pose error, commanded vs
 true speed, tilt time, solve time). Offline check of the truth mode: pose error 0.000 m.
 
-## Gazebo round 2 (2026-11-29): re-scored WIO runs vs oracle localisation
+## Gazebo round 2: re-scored WIO runs vs oracle localisation
 
 Per-leg scoring of round 1 (WIO): nav_dry 2/4, nav_rain 1/4, nav_agents_dry 1/4,
 nav_agents_rain 1/4; drift 1.2-2.3 % dry, 14 % rain. Oracle (`localization:=truth`):
@@ -124,7 +124,7 @@ Response:
 - nav scenarios now run for 240 s instead of 150 s, so a slow mud crossing shows up as time
   rather than a timeout.
 
-## Gazebo round 3 (2026-11-30): horizontal registration, WIO
+## Gazebo round 3: horizontal registration, WIO
 
 | run | goals | drift | time | eff (worst leg) | pose error |
 | --- | --- | --- | --- | --- | --- |
@@ -151,13 +151,13 @@ Response:
 
 Offline (10 Hz, rain-style range noise + 30 % dropouts, wheels over-count x1.6 from 15 s):
 
-| case | old (week 10c) max pose error | new max pose error | slip estimate (true) |
+| case | old max pose error | new max pose error | slip estimate (true) |
 | --- | --- | --- | --- |
 | slip x1.6 | 2.70 m | 0.07 m | 0.63 (0.625) |
 | slip x1.6 + stuck 12 s with wheels turning | 11.10 m | 0.08 m | 0.05 while stuck (0), 0.63 after |
 | no slip, dry | 0.03 m | 0.11 m | 1.00 |
 
-## Gazebo round 4 (2026-11-30): registration + slip estimate, WIO
+## Gazebo round 4: registration + slip estimate, WIO
 
 | run | goals | drift | time | worst leg eff / est | pose error |
 | --- | --- | --- | --- | --- | --- |
@@ -182,7 +182,3 @@ nav_agents_dry 1 -> 4 -> 4, nav_agents_rain 1 -> 1 -> 3. The rain runs now match
 - Shutdown noise (gz -11 / SIGKILL, bridge malloc abort) happens after all logs are written: harmless.
 
 Baseline B1 (nominal MPPI on WIO + scan-to-map registration + slip estimate) is frozen here.
-
-## Next (Weeks 11-12)
-
-B2 uncertainty-inflated MPPI; benchmark runner (conditions x seeds); factorial analysis.
