@@ -30,7 +30,7 @@ an autonomous navigation mission.*
 ## 2. Outdoor Terrain Environment
 
 The simulation environment incorporates uneven
-terrain, different surface regions and moving
+terrain, weather change with heavy rain, different surface regions and moving
 pedestrian and vehicle agents.
 
 ![Outdoor terrain](../assets/screenshots/outdoor_terrain.png)
