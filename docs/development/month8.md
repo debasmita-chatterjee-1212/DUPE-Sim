@@ -1,4 +1,4 @@
-# Week 8: the robot's own elevation map, and how wrong it is
+# Month 8: the robot's own elevation map, and how wrong it is
 
 ## What runs
 
