@@ -1,4 +1,4 @@
-# DUPE-Sim Months 2–3 — UGV on static terrain (T1)
+# Months 2–3 — UGV on static terrain (T1)
 
 **Goal:** one UGV, as proper ROS 2 packages, drives a scripted scenario on heightmap terrain,
 with ground truth (3D pose, roll, pitch) logged separately from what the robot sees.
@@ -116,7 +116,7 @@ rviz2
 Fixed frame `ugv_01/odom`; add **RobotModel** (description topic `/ugv_01/robot_description`),
 **PointCloud2** (`/ugv_01/scan/points`) and **TF**.
 
-## Acceptance (Weeks 2–3 gate)
+## Acceptance (Months 2–3 gate)
 
 | Test | Pass condition |
 | --- | --- |
