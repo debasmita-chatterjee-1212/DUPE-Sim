@@ -1,6 +1,6 @@
 # Month 7: what the LiDAR sees
 
-## 7a. LiDAR vs physics ground (done, 2026-11-29)
+## 7a. LiDAR vs physics ground
 
 `lidar_ground_check.py` puts every LiDAR point in the world frame (ground-truth pose + lidar
 mount) and compares its height with the true terrain under it. Points on the robot's own body
@@ -110,7 +110,7 @@ rviz2   # Fixed Frame ugv_01/base_footprint (or ugv_01/odom); add PointCloud2 fo
 | Ground error | ideal cloud OK; rainy cloud clearly worse |
 | Rate | /ugv_01/scan/points still ~10 Hz (`ros2 topic hz`) |
 
-### 7b results (laptop, 2026-11-29) — passed
+### 7b results (laptop) — passed
 
 | Window | rain | lost rain | lost wet ground | clutter | kept |
 | --- | --- | --- | --- | --- | --- |
