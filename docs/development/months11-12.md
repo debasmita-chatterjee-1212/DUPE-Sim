@@ -1,4 +1,4 @@
-# Week 9: the robot sees the moving agents
+# Month 11-12: the robot sees the moving agents
 
 ## What runs
 
