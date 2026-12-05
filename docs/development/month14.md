@@ -57,7 +57,7 @@ ros2 run dupe_sim_evaluation bench_summary.py b1
 ros2 run dupe_sim_evaluation bench_summary.py b1 --by weather,localization
 ```
 
-## Results: b1, seeds 1-3 (2026-11-30)
+## Results: b1, seeds 1-3
 
 By weather x localisation (mean ± 95 % CI, n = 6 per row):
 
