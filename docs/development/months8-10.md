@@ -87,7 +87,7 @@ rviz2   # Fixed Frame ugv_01/odom; add PointCloud2 /ugv_01/elevation_map
 | Rain | drift and RMSE rise after 30 s; difference from ideal-LiDAR run shows the LiDAR share |
 | Calibration | 2sig reported for every snapshot (the value itself is a result, not a pass/fail) |
 
-## Laptop results, round 2 (with height correction; heading from wheels), 2026-11-29
+## Laptop results, round 2 (with height correction; heading from wheels)
 
 Height drift now bounded (dry +4..+29 cm, rain -38..+54 cm; was +131 / +153 cm and growing).
 Remaining map error follows the HORIZONTAL drift: 1.9 m dry by 41 s, 7.3 m in rain by 56 s.
@@ -111,7 +111,7 @@ fooled by sideways slip on the hills. Fix: heading from the IMU gyro
 configured, so this heading is optimistic; adding a realistic IMU noise model (gyro bias
 drift ~0.5-1 deg/min) is on the list.
 
-## Laptop results, round 3 (gyro heading), 2026-11-29
+## Laptop results, round 3 (gyro heading)
 
 | t = 56 s | drift xy | drift z | near RMSE | near bias | 2sig |
 | --- | --- | --- | --- | --- | --- |
@@ -198,7 +198,7 @@ Small follow-up fix: the tilt-offset learner did not account for registration sh
 (raw tilt error went to +10..+16 cm/m while registration removed it); it now adds them
 back before attributing the error to the tilt offset.
 
-## Week 8 result: dry vs rain vs rain-with-ideal-LiDAR (2026-11-29, final mapper)
+## Week 8 result: dry vs rain vs rain-with-ideal-LiDAR (final mapper)
 
 Near the robot (< 10 m); identical until 31 s (rain starts at 30 s).
 
