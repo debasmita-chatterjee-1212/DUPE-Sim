@@ -1,4 +1,4 @@
-# Month 8: the robot's own elevation map, and how wrong it is
+# Months 8-10: the robot's own elevation map, and how wrong it is
 
 ## What runs
 
