@@ -1,4 +1,4 @@
-# Week 14: anti-freezing planner B4 and reactive agents
+# Months 19-22: anti-freezing planner B4 and reactive agents
 
 ## Why
 
