@@ -1,4 +1,4 @@
-# DUPE-Sim Weeks 4–5 — Terrain dynamics (T2) and slip calibration
+# DUPE-Sim Months 4–5 — Terrain dynamics (T2) and slip calibration
 
 **Goal:** traction that depends on *where* the robot is (terrain classes) and *when*
 (wetness events such as rain), applied inside the physics loop, plus a measured table that
