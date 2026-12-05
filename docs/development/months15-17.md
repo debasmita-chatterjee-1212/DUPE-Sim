@@ -1,4 +1,4 @@
-# Week 12: uncertainty-aware planners B2 and B3 (conformal), map calibration
+# Months 15-17: uncertainty-aware planners B2 and B3 (conformal), map calibration
 
 ## Planners (same MPPI core; `planner:` overrides `margin`, `map_unc`)
 
@@ -59,7 +59,7 @@ the current scan and the older map; the rest of the error is self-consistent.
 - Benchmark: `b1` now holds B1, B2 and B3. `bench_summary` shows map_2sig_cal and pred coverage
   (covariance / conformal).
 
-## B1 with 5 seeds (2026-11-30)
+## B1 with 5 seeds
 
 | weather | loc | goals /4 | full | map 2sig | track 2sig |
 | --- | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ B3 and B3L are two operating points of the same calibrated margins (safety vs ti
 beat B2: B3L is faster with fewer contacts, and B3 has no contacts. B3L is added to b1 as a fourth
 planner (`margin_soft: 0.5, margin_hard_t: 1.0`); the defaults leave B1-B3 unchanged.
 
-## b1 batch: B2 and B3, wio, seeds 1-3 (2026-11-30)
+## b1 batch: B2 and B3, wio, seeds 1-3
 
 (B1 rows in b1 pool truth + wio and seeds 1-5; compare B2/B3 against B1 wio.)
 
@@ -166,7 +166,7 @@ steps -> 0). Contacts are now reported as events with the at-fault count (robot 
 > 0.1 m/s). New benchmark b2 = B1, B2, B3, B3L on core v2, wio, seeds 1-3 (48 runs); b1 stays
 as the localisation study.
 
-## b2 results: core v2, wio, seeds 1-3 (2026-11-30)
+## b2 results: core v2, wio, seeds 1-3
 
 | planner | agents dry: goals / t_done | agents rain: goals | contact events (at fault) | rain map 2sig raw -> cal |
 | --- | --- | --- | --- | --- |
