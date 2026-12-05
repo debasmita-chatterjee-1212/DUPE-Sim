@@ -69,7 +69,7 @@ rviz2   # Fixed Frame ugv_01/emap; add MarkerArray /ugv_01/tracks,
 | Rain | effect on recall / false tracks / errors measured (the value is a result) |
 | Consistency | 2sig reported per window |
 
-## Laptop results, first run (2026-11-29)
+## Laptop results, first run 
 
 Start-up fix: a method named `handle` shadowed rclpy Node's internal `handle`; renamed
 (`process_scan`). All nodes checked for such clashes.
