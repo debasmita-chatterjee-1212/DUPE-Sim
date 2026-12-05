@@ -37,7 +37,7 @@ pedestrian and vehicle agents.
 
 ![Terrain navigation](../assets/gifs/terrain_navigation.gif)
 
-*Navigation within the simulated outdoor environment.
+*Navigation within the simulated outdoor environment with heavy rain and three different types of terrain structure.
 Playback accelerated to three times the original
 recording speed.*
 
