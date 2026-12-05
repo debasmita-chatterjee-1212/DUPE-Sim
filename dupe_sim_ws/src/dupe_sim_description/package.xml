@@ -4,7 +4,7 @@
   <name>dupe_sim_description</name>
   <version>0.2.0</version>
   <description>DUPE-Sim UGV robot description (URDF/xacro) with LiDAR, IMU, drive and ground-truth plugins.</description>
-  <maintainer email="debasmita@example.com">Debasmita Chatterjee</maintainer>
+  <maintainer email="53978969+debasmita-chatterjee-1212@users.noreply.github.com">Debasmita Chatterjee</maintainer>
   <license>BSD-3-Clause</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

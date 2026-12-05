@@ -9,6 +9,8 @@ install(PROGRAMS
   scripts/make_terrain_world.py
   scripts/make_ramp_world.py
   scripts/gen_heightmap.py
+  scripts/terrain_model.py
+  scripts/lidar_weather.py
   DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

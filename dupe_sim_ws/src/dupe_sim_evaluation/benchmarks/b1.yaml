@@ -1,0 +1,36 @@
+# Benchmark b1: planners B1 (nominal), B2 (covariance margins) and B3 (conformal margins)
+# on the four navigation scenarios.
+#   ros2 run dupe_sim_evaluation bench_run.py b1 --seeds 1-3   # B2 + B3 on seeds 1-3 (~3.5 h)
+#   ros2 run dupe_sim_evaluation bench_run.py b1               # everything, all 5 seeds; resumable
+#   ros2 run dupe_sim_evaluation bench_summary.py b1
+#   ros2 run dupe_sim_evaluation bench_summary.py b1 --by weather,localization
+name: b1
+
+# planner variants: name -> overrides of the scenario's planner: section (mppi_planner DEFAULTS)
+planners:
+  B1: {name: B1, margin: none,      map_unc: none}   # nominal
+  B2: {name: B2, margin: cov,       map_unc: raw}    # Kalman-covariance margins, raw map sigma
+  B3: {name: B3, margin: conformal, map_unc: cal}    # conformal margins, calibrated map sigma
+  # B3L: the same calibrated margins, used less conservatively: the hard constraint gets the
+  # full margin only for the next 1 s, the soft repulsion half of it
+  B3L: {name: B3L, margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0}
+
+# scenario -> factors (labels used by bench_summary --by and the factorial analysis)
+scenarios:
+  nav_dry:         {weather: dry,  agents: none}
+  nav_rain:        {weather: rain, agents: none}
+  nav_agents_dry:  {weather: dry,  agents: mixed}
+  nav_agents_rain: {weather: rain, agents: mixed}
+
+# wio = the robot's own pose estimate; truth = oracle localisation (control condition)
+localization: [wio, truth]
+
+seeds: [1, 2, 3, 4, 5]     # 1-3 ran first; 4-5 added for tighter rain CIs (resume adds only them)
+
+duration: 240              # s of sim time per run (overrides the scenario files)
+agent_speed_jitter: 0.1    # each agent's speed x U(0.9, 1.1), drawn from the seed
+goal_tol_eval: 0.75        # m: a goal counts as reached within this distance (ground truth)
+max_attempts: 2            # re-launch a run whose logs are missing / short
+timeout_extra_s: 240       # wall-clock margin over the sim duration before a run is killed
+terrain_px: 513            # the terrain the scenarios use (for map / visibility scoring)
+terrain_seed: 7

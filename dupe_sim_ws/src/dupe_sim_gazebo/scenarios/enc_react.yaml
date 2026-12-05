@@ -1,0 +1,38 @@
+# Week 14: enc_dry with REACTIVE agents. Same zone, agents and route as enc_dry, but pedestrians
+# sidestep a robot they see on a collision course and stop walking into it once close, and
+# vehicles brake for a robot in their lane (TerrainDynamics <reaction>). Real pedestrians do this;
+# in enc_dry most contacts were agents walking into a stopped robot.
+#
+# (enc_dry header follows)
+# Week 13 encounter scenario: a crowded zone around the start, dry ground, built to produce
+# many close robot-agent interactions per run (the planner-safety question needs them; the
+# nav_* scenarios gave ~0.3 contacts per agent run, too few to compare planners).
+# 8 agents confined to |x|, |y| <= 9 m (they reflect off the edge): 3 random walkers
+# (1.0 / 1.0 / 0.8 m/s, heading +-40 deg every second, non-reactive), 3 crossing pedestrians,
+# 2 vehicles (a perimeter loop and a back-and-forth lane). Route: 3 goals across the zone,
+# ~37 m. Dry, no mud, no rain: only the agents differ between runs (seeded).
+name: enc_react
+duration: 150.0
+goals: [[7, 5], [-7, 5], [0, -7]]
+terrain:
+  base_class: gravel
+  classes:
+    gravel: {dry: [0.08, 0.08], wet: [0.32, 0.32], rr: [0.03, 0.04], ped: [1.0, 0.9],   veh: [1.0, 0.85]}
+    grass:  {dry: [0.20, 0.20], wet: [1.00, 1.00], rr: [0.06, 0.08], ped: [0.95, 0.85], veh: [0.9, 0.7]}
+  regions:
+    - {class: grass, shape: rect, min: [4.0, -32.0], max: [32.0, 32.0]}
+agent_bounds: 9.0
+agent_reaction: {range: 4.0, clearance: 1.2, horizon: 3.0, gain: 1.0, fov_deg: 200, veh_lat: 1.0}
+agents:
+  - {name: walk_1, type: pedestrian, motion: random_walk, speed: 1.0, start: [4, -4], seed: 11, turn_sigma_deg: 40}
+  - {name: walk_2, type: pedestrian, motion: random_walk, speed: 1.0, start: [-4, 4], seed: 12, turn_sigma_deg: 40}
+  - {name: walk_3, type: pedestrian, motion: random_walk, speed: 0.8, start: [-4, -5], seed: 13, turn_sigma_deg: 40}
+  - {name: cross_1, type: pedestrian, motion: waypoints, speed: 1.1, waypoints: [[3, -8], [3, 8]]}
+  - {name: cross_2, type: pedestrian, motion: waypoints, speed: 1.0, waypoints: [[-3, 8], [-3, -8]]}
+  - {name: cross_3, type: pedestrian, motion: waypoints, speed: 0.9, waypoints: [[-8, 2.5], [8, 2.5]]}
+  - {name: veh_loop, type: vehicle, motion: waypoints, speed: 1.0, waypoints: [[8, -8], [8, 8], [-8, 8], [-8, -8]]}
+  - {name: veh_lane, type: vehicle, motion: waypoints, speed: 0.8, waypoints: [[-8, -3.5], [8, -3.5]]}
+coupling:
+  agents_follow_terrain: true
+  agent_speed_from_terrain: true
+  rolling_resistance: true

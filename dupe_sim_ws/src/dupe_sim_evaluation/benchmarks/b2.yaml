@@ -1,0 +1,31 @@
+# Benchmark b2: planner comparison on one common MPPI core (v2: graded collision-violation cost,
+# w_coll = 2000, for every planner). b1 keeps the earlier core: its B1 runs (truth + wio, seeds
+# 1-5) are the localisation study.
+#   ros2 run dupe_sim_evaluation bench_run.py b2                 # 80 runs in total, resumable
+#   ros2 run dupe_sim_evaluation bench_summary.py b2 --by planner,weather,agents
+#   ros2 run dupe_sim_evaluation pred_eval.py --bench b2
+#   ros2 run dupe_sim_evaluation contact_check.py b2
+name: b2
+
+planners:
+  B1:  {name: B1,  margin: none,      map_unc: none}
+  B2:  {name: B2,  margin: cov,       map_unc: raw}
+  B3:  {name: B3,  margin: conformal, map_unc: cal}
+  B3L: {name: B3L, margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0}
+
+scenarios:
+  nav_dry:         {weather: dry,  agents: none}
+  nav_rain:        {weather: rain, agents: none}
+  nav_agents_dry:  {weather: dry,  agents: mixed}
+  nav_agents_rain: {weather: rain, agents: mixed}
+
+localization: [wio]
+seeds: [1, 2, 3, 4, 5]     # 1-3 ran first; the runner adds only 4-5
+
+duration: 240
+agent_speed_jitter: 0.1
+goal_tol_eval: 0.75
+max_attempts: 2
+timeout_extra_s: 240
+terrain_px: 513
+terrain_seed: 7

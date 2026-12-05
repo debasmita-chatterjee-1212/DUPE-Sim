@@ -1,0 +1,17 @@
+# Quick check of the runner itself: 2 short runs (~5 min).
+#   ros2 run dupe_sim_evaluation bench_run.py smoke
+name: smoke
+planners:
+  B1: {}
+scenarios:
+  nav_dry:         {weather: dry,  agents: none}
+  nav_agents_rain: {weather: rain, agents: mixed}
+localization: [wio]
+seeds: [1]
+duration: 60
+agent_speed_jitter: 0.1
+goal_tol_eval: 0.75
+max_attempts: 1
+timeout_extra_s: 180
+terrain_px: 513
+terrain_seed: 7

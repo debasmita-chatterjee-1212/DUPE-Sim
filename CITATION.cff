@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use DUPE-Sim, please cite it as below."
+title: "DUPE-Sim: a simulator and benchmark for ground robots on dynamic, uncertain terrain"
+version: 0.1.0
+date-released: 2026-12-05
+license: BSD-3-Clause
+authors:
+  - family-names: Chatterjee
+    given-names: Debasmita
+    affiliation: "Indian Institute of Technology Kharagpur"
+repository-code: "https://github.com/debasmita-chatterjee-1212/DUPE-Sim"

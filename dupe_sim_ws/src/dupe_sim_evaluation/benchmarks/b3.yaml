@@ -1,0 +1,29 @@
+# Benchmark b3: the encounter study. Planners B1, B2, B3, B3L (MPPI core v2, as in b2) in the
+# crowded zone (enc_dry: 8 agents within 9 m of the start), own localisation, 20 seeds each.
+# Each seed changes the walkers' paths and every agent's speed, so the encounters differ.
+#   ros2 run dupe_sim_evaluation bench_run.py b3 --dry-run       # list the 80 runs
+#   ros2 run dupe_sim_evaluation bench_run.py b3                 # ~3 h, resumable
+#   ros2 run dupe_sim_evaluation bench_summary.py b3
+#   ros2 run dupe_sim_evaluation contact_check.py b3
+#   ros2 run dupe_sim_evaluation bench_analysis.py --plan b3
+name: b3
+
+planners:
+  B1:  {name: B1,  margin: none,      map_unc: none}
+  B2:  {name: B2,  margin: cov,       map_unc: raw}
+  B3:  {name: B3,  margin: conformal, map_unc: cal}
+  B3L: {name: B3L, margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0}
+
+scenarios:
+  enc_dry: {weather: dry, agents: crowd}
+
+localization: [wio]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+duration: 150
+agent_speed_jitter: 0.1
+goal_tol_eval: 0.75
+max_attempts: 2
+timeout_extra_s: 240
+terrain_px: 513
+terrain_seed: 7

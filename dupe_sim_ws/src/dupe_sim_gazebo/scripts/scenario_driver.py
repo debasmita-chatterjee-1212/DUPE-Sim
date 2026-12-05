@@ -14,6 +14,10 @@ Scenario YAML:
   segments:                # each holds from t until the next segment
     - {t: 0.0, v: 0.0, w: 0.0}
     - {t: 2.0, v: 0.5, w: 0.0}
+
+Navigation scenarios have `goals:` instead of `segments:`: the driver then only unpauses
+the world and ends the run at `duration`, or 2 s after the planner reports "done" on
+/<robot>/nav_status; the planner (dupe_sim_planning) drives the robot.
 """
 import subprocess
 import time
@@ -23,6 +27,7 @@ import yaml
 from geometry_msgs.msg import Twist
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
+from std_msgs.msg import String
 
 
 class ScenarioDriver(Node):
@@ -38,7 +43,11 @@ class ScenarioDriver(Node):
             sc = yaml.safe_load(f)
         self.name = sc.get("name", path)
         self.duration = float(sc["duration"])
-        self.segments = sorted(sc["segments"], key=lambda s: float(s["t"]))
+        self.segments = sorted(sc.get("segments", []), key=lambda s: float(s["t"]))
+        self.nav = not self.segments and bool(sc.get("goals"))
+        self.nav_done_t = None
+        if self.nav:
+            self.create_subscription(String, f"/{self.robot}/nav_status", self.on_status, 10)
 
         self.pub = self.create_publisher(Twist, f"/{self.robot}/cmd_vel", 10)
         self.done = False
@@ -47,8 +56,15 @@ class ScenarioDriver(Node):
         self.wait_timer = self.create_timer(
             0.5, self.wait_tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.drive_timer = None
-        self.get_logger().info(f"scenario '{self.name}' loaded, {len(self.segments)} segments, "
+        what = (f"{len(sc['goals'])} goals (planner drives)" if self.nav
+                else f"{len(self.segments)} segments")
+        self.get_logger().info(f"scenario '{self.name}' loaded, {what}, "
                                f"{self.duration:.1f} s; waiting for Gazebo and the bridge")
+
+    def on_status(self, msg):
+        if msg.data == "done" and self.nav_done_t is None:
+            self.nav_done_t = self.get_clock().now()
+            self.get_logger().info("planner reports all goals reached")
 
     # --- start-up -------------------------------------------------------------------
     def robot_in_gazebo(self):
@@ -87,6 +103,8 @@ class ScenarioDriver(Node):
 
     # --- driving --------------------------------------------------------------------
     def command_at(self, t):
+        if not self.segments:
+            return 0.0, 0.0
         cmd = self.segments[0]
         for seg in self.segments:
             if float(seg["t"]) <= t:
@@ -101,12 +119,16 @@ class ScenarioDriver(Node):
             self.t0 = now
         t = (now - self.t0).nanoseconds * 1e-9
         msg = Twist()
-        if t >= self.duration:
+        nav_over = (self.nav_done_t is not None
+                    and (now - self.nav_done_t).nanoseconds * 1e-9 >= 2.0)
+        if t >= self.duration or nav_over:
             self.pub.publish(msg)  # stop
             self.get_logger().info(f"scenario finished at sim t = {t:.2f} s")
             self.drive_timer.cancel()
             self.done = True
             return
+        if self.nav:
+            return             # the planner publishes cmd_vel
         msg.linear.x, msg.angular.z = self.command_at(t)
         self.pub.publish(msg)
 

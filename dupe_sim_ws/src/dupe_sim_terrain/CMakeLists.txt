@@ -35,10 +35,24 @@ if(TARGET gz-plugin::register)
 else()
   set(GZ_PLUGIN_TARGET gz-plugin2::register)
 endif()
-message(STATUS "dupe_sim_terrain: linking ${GZ_SIM_TARGET} ${GZ_PLUGIN_TARGET}")
+# gz-transport / gz-msgs (overlay markers) normally come with gz-sim; link them explicitly
+# when their targets are visible.
+find_package(gz_transport_vendor QUIET)
+find_package(gz-transport QUIET)
+if(NOT gz-transport_FOUND)
+  find_package(gz-transport13 QUIET)
+endif()
+set(GZ_EXTRA_TARGETS "")
+foreach(t gz-transport::core gz-transport13::core gz-transport13::gz-transport13)
+  if(TARGET ${t})
+    list(APPEND GZ_EXTRA_TARGETS ${t})
+    break()
+  endif()
+endforeach()
+message(STATUS "dupe_sim_terrain: linking ${GZ_SIM_TARGET} ${GZ_PLUGIN_TARGET} ${GZ_EXTRA_TARGETS}")
 
 add_library(dupe_sim_terrain_dynamics SHARED src/TerrainDynamics.cc)
-target_link_libraries(dupe_sim_terrain_dynamics ${GZ_SIM_TARGET} ${GZ_PLUGIN_TARGET})
+target_link_libraries(dupe_sim_terrain_dynamics ${GZ_SIM_TARGET} ${GZ_PLUGIN_TARGET} ${GZ_EXTRA_TARGETS})
 
 install(TARGETS dupe_sim_terrain_dynamics
   LIBRARY DESTINATION lib/${PROJECT_NAME})

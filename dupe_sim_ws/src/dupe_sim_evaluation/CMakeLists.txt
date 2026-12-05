@@ -25,7 +25,26 @@ install(PROGRAMS
   scripts/compare_runs.py
   scripts/calibrate_slip.py
   scripts/calibrate_lateral.py
+  scripts/check_height_mapping.py
+  scripts/agents_check.py
   scripts/terrain_timeline.py
+  scripts/lidar_ground_check.py
+  scripts/lidar_weather_summary.py
+  scripts/emap_eval.py
+  scripts/wio_check.py
+  scripts/wio_diag.py
+  scripts/track_eval.py
+  scripts/nav_eval.py
+  scripts/bench_run.py
+  scripts/bench_summary.py
+  scripts/contact_check.py
+  scripts/footprint.py
+  scripts/pred_eval.py
+  scripts/calib_tracker.py
+  scripts/bench_analysis.py
+  scripts/disruption.py
+  scripts/path_eval.py
   DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY benchmarks DESTINATION share/${PROJECT_NAME})
 
 ament_package()

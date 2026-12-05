@@ -1,0 +1,9 @@
+# Patrol a square path on gentle grass hills with light pedestrian traffic
+name: path_patrol
+terrain: {shape: gentle, surface: grass, seed: 3}
+weather: dry
+agents: {pedestrians: 3, vehicles: 0, behaviour: reactive, area: 12}
+mission:
+  path: [[8, 0], [8, 8], [-8, 8], [-8, -8], [8, -8], [8, 0]]
+  time_limit: 240
+evaluate: {runs: 20, planner: B4}

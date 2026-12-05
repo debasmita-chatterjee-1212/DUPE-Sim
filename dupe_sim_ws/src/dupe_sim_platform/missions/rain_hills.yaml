@@ -1,0 +1,14 @@
+# Hills, a mud patch and rain from 40 s: how much do pose and map errors grow?
+name: rain_hills
+terrain:
+  shape: rolling
+  surface: gravel
+  patches:
+    - {surface: grass, min: [4, -32], max: [32, 32]}
+    - {surface: mud, center: [-6, 8], radius: 5}
+weather: {rain: {start: 40, ramp: 10}}
+agents: {pedestrians: 2, vehicles: 1, behaviour: reactive, area: 14}
+mission:
+  goals: [[10, -5], [12, 8], [-2, 12], [-8, 4]]
+  time_limit: 240
+evaluate: {runs: 20, planner: B4}

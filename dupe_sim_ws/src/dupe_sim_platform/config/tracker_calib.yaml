@@ -1,0 +1,16 @@
+est_err_q: 0.502
+alpha: 0.025
+n: 17539
+benchmark: b1
+where: planner=B1,weather=dry
+runs:
+- B1_nav_agents_dry_truth_s1
+- B1_nav_agents_dry_wio_s1
+- B1_nav_agents_dry_truth_s2
+- B1_nav_agents_dry_wio_s2
+- B1_nav_agents_dry_truth_s3
+- B1_nav_agents_dry_wio_s3
+- B1_nav_agents_dry_truth_s4
+- B1_nav_agents_dry_wio_s4
+- B1_nav_agents_dry_truth_s5
+- B1_nav_agents_dry_wio_s5

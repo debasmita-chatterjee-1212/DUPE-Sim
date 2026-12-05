@@ -1,0 +1,9 @@
+# Crowded plaza: 6 pedestrians and 2 vehicles that react to the robot, 3 goals across them
+name: crowd_reactive
+terrain: {shape: rolling, surface: gravel, patches: [{surface: grass, min: [4, -32], max: [32, 32]}]}
+weather: dry
+agents: {pedestrians: 6, vehicles: 2, behaviour: reactive, area: 9}
+mission:
+  goals: [[7, 5], [-7, 5], [0, -7]]
+  time_limit: 150
+evaluate: {runs: 20, planner: B4}

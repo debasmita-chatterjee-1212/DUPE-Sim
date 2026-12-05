@@ -1,0 +1,36 @@
+# Benchmark b5 (week 14): the FROZEN benchmark for the paper. Same design as b4
+# ({B1, B3L, B4} x {enc_dry, enc_react} x 40 seeds = 240 runs, ~10 h), with two fixes:
+#   - size_aware: every planner's collision radius per track = max(0.75, 0.41 + tracked
+#     half-extent + 0.1) (vehicles ~1.1 m instead of 0.75 m: b4's one B4 contact)
+#   - agents log their intended heading and speed (plugin), so disruption.py measures exactly
+#     how much the robot made them slow down / sidestep (slow_s, deflect_m)
+# b4 stays as it is (results kept); b5 replaces it in the paper.
+#   ros2 run dupe_sim_evaluation bench_run.py b5 --seeds 1     # smoke test first (6 runs)
+#   ros2 run dupe_sim_evaluation bench_run.py b5
+#   ros2 run dupe_sim_evaluation bench_summary.py b5
+#   ros2 run dupe_sim_evaluation contact_check.py b5 > ~/dupe_sim_logs/bench/b5/contacts.txt
+#   ros2 run dupe_sim_evaluation bench_analysis.py --plan b5
+name: b5
+
+planners:
+  B1:  {name: B1,  margin: none,      map_unc: none, size_aware: true}
+  B3L: {name: B3L, margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0,
+        size_aware: true}
+  B4:  {name: B4,  margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0,
+        relax: stuck, gate: closing, size_aware: true}
+
+scenarios:
+  enc_dry:   {weather: dry, agents: crowd}
+  enc_react: {weather: dry, agents: crowd_reactive}
+
+localization: [wio]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+
+duration: 150
+agent_speed_jitter: 0.1
+goal_tol_eval: 0.75
+max_attempts: 2
+timeout_extra_s: 240
+terrain_px: 513
+terrain_seed: 7

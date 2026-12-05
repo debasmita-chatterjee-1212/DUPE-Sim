@@ -1,0 +1,34 @@
+# Template: every option, with its default. Delete what you do not need.
+name: my_mission
+
+terrain:
+  shape: rolling          # flat | gentle | rolling | rugged   (dupe_sim presets)
+  size: 64                # side of the square terrain, m (32-128)
+  seed: 7                 # another number = another terrain of the same shape
+  surface: gravel         # base surface: gravel | grass | mud
+  patches:                # other surfaces on top, later ones win
+    - {surface: grass, min: [4, -32], max: [32, 32]}      # rectangle
+    - {surface: mud, center: [-6, 8], radius: 5}           # circle
+
+weather: dry              # or: rain   (from the start)  or:
+# weather: {rain: {start: 40, ramp: 10}}   # rain from 40 s, ground fully wet 10 s later
+
+agents:
+  pedestrians: 4          # half wander, half cross the area (0-30)
+  vehicles: 1             # the first drives around the area's edge, others in lanes (0-10)
+  behaviour: reactive     # reactive (they avoid the robot) | ignore_robot (worst case)
+  area: 9                 # agents stay within +-9 m of the start
+  seed: 1                 # another number = another layout
+
+robot:
+  model: dupe_ugv         # 0.6 x 0.55 m skid-steer UGV, 16-channel LiDAR
+
+mission:                  # coordinates in m: x east, y north, robot starts at [0, 0] facing east
+  goals: [[10, -5], [12, 8], [-2, 12]]     # reach in order
+  # path: [[0, 0], [10, 0], [10, 10]]      # or: follow this path
+  time_limit: 180         # s
+
+evaluate:
+  runs: 20                # runs for the error report (20+ for 95 % bounds)
+  planner: B4             # B1 | B3L | B4   (dupe_sim presets)
+  localization: onboard   # onboard (the robot's own estimate) | perfect (ground truth)

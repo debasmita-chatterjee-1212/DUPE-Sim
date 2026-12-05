@@ -1,0 +1,18 @@
+# Rolling-resistance check (use with world:=ramp ramp_deg:=0, i.e. flat ground).
+# Straight at 0.4 m/s: gravel for the first 6 m, then mud.
+# Prediction: per-wheel push = rr * m * g / 2; slip = c * push / 42 N
+#   gravel: 0.03 * 12.5 * 9.81 / 2 = 1.8 N -> slip 0.08 * 1.8 / 42 = 0.004
+#   mud:    0.15 * 12.5 * 9.81 / 2 = 9.2 N -> slip 1.00 * 9.2 / 42 = 0.22 (speed ~0.31 m/s)
+name: flat_mud
+duration: 35.0
+segments:
+  - {t: 0.0,  v: 0.0, w: 0.0}
+  - {t: 2.0,  v: 0.4, w: 0.0}
+  - {t: 33.0, v: 0.0, w: 0.0}
+terrain:
+  base_class: gravel
+  classes:
+    gravel: {dry: [0.08, 0.08], rr: 0.03}
+    mud:    {dry: [1.00, 1.00], rr: 0.15}
+  regions:
+    - {class: mud, shape: rect, min: [6.0, -10.0], max: [40.0, 10.0]}

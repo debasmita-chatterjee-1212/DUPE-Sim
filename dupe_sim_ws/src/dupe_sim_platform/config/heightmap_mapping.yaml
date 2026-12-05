@@ -1,0 +1,7 @@
+# written by check_height_mapping.py from run_20261129_080144.csv
+spacing: n
+flip_x: false
+flip_y: true
+transpose: false
+rmse_m: 0.0066
+offset_m: -0.0000

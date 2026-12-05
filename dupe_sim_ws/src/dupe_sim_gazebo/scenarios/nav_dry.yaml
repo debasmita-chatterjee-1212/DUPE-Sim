@@ -1,0 +1,17 @@
+# Week 10 navigation scenario: the MPPI planner (dupe_sim_planning) drives the robot to
+# the goals using only its own perception (elevation map, tracks, own pose estimate).
+# Variant: dry, no agents.
+# Route: gravel pad -> grass (east) -> hilltop north -> goal inside the mud patch.
+# Goals are in the map frame = robot start pose = world (spawn at origin facing +x).
+name: nav_dry
+duration: 240.0
+goals: [[10, -5], [12, 8], [-2, 12], [-8, 4]]
+terrain:
+  base_class: gravel
+  classes:
+    gravel: {dry: [0.08, 0.08], wet: [0.32, 0.32], rr: [0.03, 0.04], ped: [1.0, 0.9],   veh: [1.0, 0.85]}
+    grass:  {dry: [0.20, 0.20], wet: [1.00, 1.00], rr: [0.06, 0.08], ped: [0.95, 0.85], veh: [0.9, 0.7]}
+    mud:    {dry: [1.00, 1.00], wet: [2.00, 2.00], rr: [0.15, 0.25], ped: [0.6, 0.5],   veh: [0.4, 0.3]}
+  regions:
+    - {class: grass, shape: rect, min: [4.0, -32.0], max: [32.0, 32.0]}   # east of x = 4 m
+    - {class: mud,   shape: circle, center: [-6.0, 8.0], radius: 5.0}

@@ -4,13 +4,15 @@
   <name>dupe_sim_gazebo</name>
   <version>0.2.0</version>
   <description>DUPE-Sim terrain worlds, ROS-Gazebo bridge, launch files and scenario driver.</description>
-  <maintainer email="debasmita@example.com">Debasmita Chatterjee</maintainer>
+  <maintainer email="53978969+debasmita-chatterjee-1212@users.noreply.github.com">Debasmita Chatterjee</maintainer>
   <license>BSD-3-Clause</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <exec_depend>dupe_sim_description</exec_depend>
   <exec_depend>dupe_sim_evaluation</exec_depend>
+  <exec_depend>dupe_sim_perception</exec_depend>
+  <exec_depend>dupe_sim_planning</exec_depend>
   <exec_depend>dupe_sim_terrain</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
@@ -18,10 +20,14 @@
   <exec_depend>xacro</exec_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

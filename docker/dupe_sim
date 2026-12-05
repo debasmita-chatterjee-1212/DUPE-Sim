@@ -1,0 +1,27 @@
+#!/bin/bash
+# Run DUPE-Sim from the Docker image, like the native command:
+#   docker/dupe_sim new my_mission --example crowd_reactive
+#   docker/dupe_sim check my_mission.yaml
+#   docker/dupe_sim run my_mission.yaml [--view [--belief]]
+#   docker/dupe_sim report my_mission.yaml
+#   docker/dupe_sim shell                       (a shell inside the container)
+#   docker/dupe_sim shell -c "ls /root/.dupe_sim"   (one command inside it)
+# Mounts: the current folder -> /missions (mission files), ./dupe_sim_logs -> results.
+# GUI (--view): uses WSLg on Windows/WSL, X11 elsewhere (run 'xhost +local:' once on Linux).
+set -e
+IMAGE=${DUPE_SIM_IMAGE:-dupe_sim}
+LOGS=${DUPE_SIM_LOGS:-$PWD/dupe_sim_logs}
+mkdir -p "$LOGS"
+ARGS=(--rm -it --network host --ipc host
+      -v "$PWD":/missions -v "$LOGS":/root/dupe_sim_logs
+      -e ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-42}" -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)")
+if [ -d /mnt/wslg ]; then                    # Windows: WSLg
+    ARGS+=(-v /tmp/.X11-unix:/tmp/.X11-unix -v /mnt/wslg:/mnt/wslg
+           -e DISPLAY -e WAYLAND_DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER)
+    [ -e /dev/dxg ] && ARGS+=(--device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl
+                              -e LD_LIBRARY_PATH=/usr/lib/wsl/lib)
+elif [ -n "$DISPLAY" ]; then                 # Linux: X11
+    ARGS+=(-v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY)
+    [ -e /dev/dri ] && ARGS+=(--device /dev/dri)
+fi
+exec docker run "${ARGS[@]}" "$IMAGE" "$@"

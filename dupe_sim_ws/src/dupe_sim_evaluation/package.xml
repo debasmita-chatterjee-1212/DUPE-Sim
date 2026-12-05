@@ -4,7 +4,7 @@
   <name>dupe_sim_evaluation</name>
   <version>0.2.0</version>
   <description>DUPE-Sim evaluator tools: ground-truth logger, topic rate checker, run summaries.</description>
-  <maintainer email="debasmita@example.com">Debasmita Chatterjee</maintainer>
+  <maintainer email="53978969+debasmita-chatterjee-1212@users.noreply.github.com">Debasmita Chatterjee</maintainer>
   <license>BSD-3-Clause</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -13,6 +13,11 @@
   <depend>nav_msgs</depend>
   <depend>geometry_msgs</depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>sensor_msgs_py</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

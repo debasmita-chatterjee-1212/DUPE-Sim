@@ -1,0 +1,11 @@
+# only the sources and docker/ go into the image
+**/build
+**/install
+**/log
+**/__pycache__
+**/*Zone.Identifier
+experiments
+tests
+dupe_sim_logs
+*.zip
+.git

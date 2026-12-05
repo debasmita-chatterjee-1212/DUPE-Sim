@@ -1,0 +1,38 @@
+# Week 6: the robot's circle_climb route among 2 pedestrians and 2 vehicles; rain at 30 s.
+# Compare with agents_dry (same seed): the difference isolates the rain.
+#
+# Terrain classes: slip compliance [lon, lat] (calibrated, see docs/calibration.md),
+# rr = rolling-resistance coefficient [dry, wet], ped / veh = agent speed factors [dry, wet].
+name: agents_rain
+duration: 60.0
+segments:
+  - {t: 0.0,  v: 0.0, w: 0.0}
+  - {t: 2.0,  v: 0.5, w: 0.0}
+  - {t: 10.0, v: 0.5, w: 0.3}
+  - {t: 30.0, v: 0.6, w: -0.2}
+  - {t: 50.0, v: 0.4, w: 0.0}
+  - {t: 57.0, v: 0.0, w: 0.0}
+terrain:
+  base_class: gravel
+  classes:
+    gravel: {dry: [0.08, 0.08], wet: [0.32, 0.32], rr: [0.03, 0.04], ped: [1.0, 0.9],   veh: [1.0, 0.85]}
+    grass:  {dry: [0.20, 0.20], wet: [1.00, 1.00], rr: [0.06, 0.08], ped: [0.95, 0.85], veh: [0.9, 0.7]}
+    mud:    {dry: [1.00, 1.00], wet: [2.00, 2.00], rr: [0.15, 0.25], ped: [0.6, 0.5],   veh: [0.4, 0.3]}
+  regions:
+    - {class: grass, shape: rect, min: [4.0, -32.0], max: [32.0, 32.0]}   # east of x = 4 m
+    - {class: mud,   shape: circle, center: [-6.0, 8.0], radius: 5.0}
+  events:
+    - {type: rain, t_start: 30.0, ramp_s: 10.0, shape: all}
+agents:
+  # pedestrian pacing north-south across the robot's area, east of the pad
+  - {name: ped_1, type: pedestrian, motion: waypoints, speed: 1.2, waypoints: [[8, -6], [8, 6]]}
+  # pedestrian wandering next to (and into) the mud patch
+  - {name: ped_2, type: pedestrian, motion: random_walk, speed: 1.0, start: [-6, 4], seed: 3, turn_sigma_deg: 40}
+  # vehicle driving straight, bouncing off the map edges
+  - {name: veh_1, type: vehicle, motion: constant_velocity, speed: 1.0, start: [-15, -10], heading_deg: 30}
+  # vehicle on a square loop whose north side crosses the mud patch
+  - {name: veh_2, type: vehicle, motion: waypoints, speed: 1.0, waypoints: [[12, 12], [-12, 12], [-12, -12], [12, -12]]}
+coupling:
+  agents_follow_terrain: true
+  agent_speed_from_terrain: true
+  rolling_resistance: true

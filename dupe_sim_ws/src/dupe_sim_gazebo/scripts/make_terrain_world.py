@@ -6,10 +6,25 @@ same (size, seed) always gives the same terrain. Robots are spawned separately.
 """
 import argparse
 import os
+import struct
 
 import numpy as np
 
 from gen_heightmap import make_heightmap, write_png
+
+
+def write_height_grid(path, png_px, size_xy, size_z):
+    """Raw height grid for the C++ terrain plugin.
+
+    Format (little-endian): int32 n, float64 size_xy, then n*n float32 heights in metres,
+    row-major in IMAGE order (row 0 = first image row). How image rows/columns map to world
+    x/y is decided by the plugin's mapping settings (see check_height_mapping.py).
+    """
+    h = png_px.astype(np.float32) / 255.0 * np.float32(size_z)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<i", h.shape[0]))
+        f.write(struct.pack("<d", float(size_xy)))
+        f.write(h.astype("<f4").tobytes())
 
 
 def ensure_textures(folder):
@@ -36,6 +51,9 @@ def world_sdf(world_name, hm, size_xy, size_z, step, render_engine, extra_xml=""
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- Gazebo's flat reference grid would cut through the hills; the terrain plugin draws a
+         grid that follows the ground instead (overlay). -->
+    <scene><grid>false</grid></scene>
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
       <render_engine>{render_engine}</render_engine>
     </plugin>
@@ -95,14 +113,20 @@ def main():
     p.add_argument("--render-engine", default="ogre2")
     p.add_argument("--world-name", default="dupe_terrain")
     p.add_argument("--extra-xml", default="", help="file whose XML is inserted into <world>")
+    p.add_argument("--height-out", default="", help="also write the raw height grid here")
     p.add_argument("--out", required=True, help="world .sdf path")
     a = p.parse_args()
 
     folder = os.path.dirname(os.path.abspath(a.out))
     os.makedirs(folder, exist_ok=True)
-    hm = os.path.join(folder, f"terrain_{a.size}_s{a.seed}.png")
+    shape = ("" if (a.size_xy, a.size_z, a.roughness) == (64.0, 3.0, 0.5)
+             else f"_x{a.size_xy:g}_z{a.size_z:g}_r{a.roughness:g}")
+    hm = os.path.join(folder, f"terrain_{a.size}_s{a.seed}{shape}.png")
+    px = make_heightmap(a.size, a.seed, a.roughness, a.size_xy, a.pad_radius)
     if not os.path.exists(hm):
-        write_png(hm, make_heightmap(a.size, a.seed, a.roughness, a.size_xy, a.pad_radius))
+        write_png(hm, px)
+    if a.height_out:
+        write_height_grid(a.height_out, px, a.size_xy, a.size_z)
     extra = open(a.extra_xml).read() if a.extra_xml else ""
     with open(a.out, "w") as f:
         f.write(world_sdf(a.world_name, hm, a.size_xy, a.size_z, a.step, a.render_engine, extra))

@@ -1,0 +1,41 @@
+# Benchmark b4 (week 14): does the anti-freezing planner B4 keep B3L's safety and recover B1's
+# progress, with non-reactive AND reactive agents?
+#   B1   nominal (no margins)
+#   B3L  conformal margins, soft 0.5, hard only for the first 1 s (week 13)
+#   B4   B3L + relax when stuck (margins slide to the >= 80 % conformal radius, hard horizon
+#        to 0.5 s, only while progress stalls) + margins grow only for agents closing in
+# Scenarios: enc_dry (b3's crowd, agents ignore the robot) and enc_react (same crowd, pedestrians
+# sidestep / stop for the robot, vehicles brake for it). B2 and B3 are left out: b3 settled them
+# (B2 slower and less safe than B1; B3 never finished).
+#
+# 40 seeds = 240 runs, ~9 h. Seeds run in order (all 6 conditions of seed 1, then seed 2, ...),
+# so stopping early still leaves a balanced, paired set: 20 seeds (~4.5 h) is the minimum
+# worth analysing; 40 is what the rare at-fault contacts need.
+#   ros2 run dupe_sim_evaluation bench_run.py b4 --dry-run
+#   ros2 run dupe_sim_evaluation bench_run.py b4
+#   ros2 run dupe_sim_evaluation bench_summary.py b4
+#   ros2 run dupe_sim_evaluation contact_check.py b4 > ~/dupe_sim_logs/bench/b4/contacts.txt
+#   ros2 run dupe_sim_evaluation bench_analysis.py --plan b4
+name: b4
+
+planners:
+  B1:  {name: B1,  margin: none,      map_unc: none}
+  B3L: {name: B3L, margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0}
+  B4:  {name: B4,  margin: conformal, map_unc: cal, margin_soft: 0.5, margin_hard_t: 1.0,
+        relax: stuck, gate: closing}
+
+scenarios:
+  enc_dry:   {weather: dry, agents: crowd}
+  enc_react: {weather: dry, agents: crowd_reactive}
+
+localization: [wio]
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+
+duration: 150
+agent_speed_jitter: 0.1
+goal_tol_eval: 0.75
+max_attempts: 2
+timeout_extra_s: 240
+terrain_px: 513
+terrain_seed: 7
