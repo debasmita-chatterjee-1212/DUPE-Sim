@@ -1,4 +1,4 @@
-# Gate 1 closed 2026-11-27 — WSL2 (Ubuntu 24.04), 16 threads, 10 GB to WSL, AMD Radeon via D3D12
+# Gate 1 — WSL2 (Ubuntu 24.04), 16 threads, 10 GB to WSL, AMD Radeon via D3D12
 # Gazebo Harmonic 8.15. Measured on gz-transport with gz_hz.py: 10.02 Hz, max gap 0.100 s, RTF 1.00
 lidar:   {horizontal_beams: 1024, vertical_channels: 16, rate_hz: 10}
 terrain: {heightmap_px: 513, size_xy_m: 64, size_z_m: 3}
@@ -9,7 +9,7 @@ notes:
   - export GALLIUM_DRIVER=d3d12 is required (otherwise llvmpipe software rendering)
 middleware:
   rmw: rmw_cyclonedds_cpp   # required: Fast DDS fragments 524 kB clouds -> 7-8 Hz; Cyclone -> 10.00 Hz
-weeks_2_3_gate:             # closed 2026-11-27
+months_2_3_gate:            
   bridge_cloud_rate_hz: 10.00
   imu_rate_hz: 100.0
   repeatability_cm: 0.0
