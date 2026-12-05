@@ -1,5 +1,13 @@
 # Analysis: statistics and figures (`bench_analysis.py`)
 
+> [!NOTE]
+> This document describes an earlier stage of the
+> experimental analysis, including the b2 planner benchmark.
+> For the consolidated experimental methodology and final
+> b5 evaluation, refer to [EXPERIMENTS.md](EXPERIMENTS.md)
+> and the [final statistical report](../results/report.md).
+
+
 ```bash
 ros2 run dupe_sim_evaluation bench_analysis.py          # reads bench/b1 and bench/b2
 ```
