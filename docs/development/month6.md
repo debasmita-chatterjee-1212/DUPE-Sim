@@ -1,4 +1,4 @@
-# DUPE-Sim Week 6 — Agents on terrain + rolling resistance
+# DUPE-Sim Month 6 — Agents on terrain + rolling resistance
 
 **Goal:** 2 pedestrians and 2 vehicles that move over the hilly terrain, follow its height,
 slow down on mud, wet ground and uphill; plus rolling resistance so mud slows the robot even
