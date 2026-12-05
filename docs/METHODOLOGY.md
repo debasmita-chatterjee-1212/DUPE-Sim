@@ -307,13 +307,9 @@ reference frame.
 
 Conceptually, a sensor observation is transformed as:
 
-$$
-\mathbf{p}_{w}
-=
-\mathbf{T}_{wb}
-\mathbf{T}_{bs}
-\mathbf{p}_{s}
-$$
+```math
+\mathbf{p}_{w} = \mathbf{T}_{wb}\mathbf{T}_{bs}\mathbf{p}_{s}
+```
 
 where:
 
@@ -426,19 +422,13 @@ agent motion estimates and associated covariance.
 
 The general prediction equations are:
 
-$$
-\hat{\mathbf{s}}_{k|k-1}
-=
-\mathbf{F}\hat{\mathbf{s}}_{k-1|k-1}
-$$
+```math
+\hat{\mathbf{s}}_{k|k-1} = \mathbf{F}\hat{\mathbf{s}}_{k-1|k-1}
+```
 
-$$
-\mathbf{P}_{k|k-1}
-=
-\mathbf{F}\mathbf{P}_{k-1|k-1}\mathbf{F}^{T}
-+
-\mathbf{Q}
-$$
+```math
+\mathbf{P}_{k|k-1} = \mathbf{F}\mathbf{P}_{k-1|k-1}\mathbf{F}^{T} + \mathbf{Q}
+```
 
 where:
 
@@ -456,13 +446,9 @@ a constant-velocity prediction model.
 
 For prediction horizon $\tau$:
 
-$$
-\hat{\mathbf{p}}(t+\tau)
-=
-\hat{\mathbf{p}}(t)
-+
-\tau\hat{\mathbf{v}}(t)
-$$
+```math
+\hat{\mathbf{p}}(t+\tau) = \hat{\mathbf{p}}(t) + \tau\hat{\mathbf{v}}(t)
+```
 
 Prediction uncertainty generally increases with
 the prediction horizon.
@@ -506,15 +492,9 @@ mechanism for improving empirical uncertainty coverage.
 
 A conceptual spatial prediction error is defined as:
 
-$$
-e_{\tau}(t)
-=
-\left\|
-\mathbf{p}(t+\tau)
--
-\hat{\mathbf{p}}(t+\tau|t)
-\right\|_2
-$$
+```math
+e_{\tau}(t) = \left\|\mathbf{p}(t+\tau)-\hat{\mathbf{p}}(t+\tau|t)\right\|_2
+```
 
 where the predicted and subsequently observed
 positions are compared at the same prediction horizon.
@@ -527,14 +507,9 @@ the reported final calibration analysis.
 For a prediction region with radius $r_{\tau}$,
 empirical coverage is expressed as:
 
-$$
-\widehat{C}_{\tau}
-=
-\frac{1}{N_{\tau}}
-\sum_{i=1}^{N_{\tau}}
-\mathbb{1}
-\left(e_{\tau,i}\leq r_{\tau,i}\right)
-$$
+```math
+\widehat{C}_{\tau} = \frac{1}{N_{\tau}}\sum_{i=1}^{N_{\tau}}\mathbb{1}\left(e_{\tau,i}\leq r_{\tau,i}\right)
+```
 
 where $N_{\tau}$ denotes the number of evaluated
 predictions at horizon $\tau$.
@@ -627,11 +602,9 @@ motion model to propagate sampled control sequences.
 
 Conceptually:
 
-$$
-\mathbf{x}_{k+1}
-=
-f(\mathbf{x}_{k},\mathbf{u}_{k})
-$$
+```math
+\mathbf{x}_{k+1} = f(\mathbf{x}_{k},\mathbf{u}_{k})
+```
 
 where $f$ represents the discrete predictive
 motion model.
@@ -703,15 +676,9 @@ cost assigned to candidate robot trajectories.
 
 A conceptual separation condition is:
 
-$$
-d_{\tau}
->
-r_{\mathrm{robot}}
-+
-r_{\mathrm{agent}}
-+
-r_{\mathrm{uncertainty},\tau}
-$$
+```math
+d_{\tau} > r_{\mathrm{robot}} + r_{\mathrm{agent}} + r_{\mathrm{uncertainty},\tau}
+```
 
 where $d_{\tau}$ is the predicted robot–agent
 separation at horizon $\tau$.
@@ -783,12 +750,9 @@ navigation progress.
 
 Conceptually:
 
-$$
-r_{\mathrm{effective},\tau}
-=
-\alpha(t)r_{\mathrm{calibrated},\tau}
-$$
-
+```math
+r_{\mathrm{effective},\tau} = \alpha(t)r_{\mathrm{calibrated},\tau}
+```
 where $\alpha(t)$ represents a progress-dependent
 margin scaling factor.
 
