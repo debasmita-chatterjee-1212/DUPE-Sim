@@ -1,4 +1,4 @@
-# DUPE-Sim Weeks 2–3 — UGV on static terrain (T1)
+# DUPE-Sim Months 2–3 — UGV on static terrain (T1)
 
 **Goal:** one UGV, as proper ROS 2 packages, drives a scripted scenario on heightmap terrain,
 with ground truth (3D pose, roll, pitch) logged separately from what the robot sees.
