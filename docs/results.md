@@ -1,5 +1,16 @@
 # Results (b1: localisation study, 40 runs; b2: planner study, 80 runs; 2026-12-01)
 
+> [!NOTE]
+> This document preserves intermediate experimental
+> findings from the development of DUPE-Sim.
+> These findings may differ from the final experimental
+> report and should not be treated as the definitive
+> results of the completed research campaign.
+>
+> See the [final results overview](../results/README.md)
+> and [statistical report](../results/report.md).
+
+
 Full tables: `~/dupe_sim_logs/bench/analysis/report.md`. Methods: `docs/analysis.md`.
 
 ## 1. Localisation x weather (b1, planner B1, 10 runs per cell)
