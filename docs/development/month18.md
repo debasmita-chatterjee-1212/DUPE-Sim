@@ -1,4 +1,4 @@
-# Week 13: encounter benchmark (b3)
+# Month 18: encounter benchmark (b3)
 
 Why: in b2, contacts were too rare (about 0.3 per agent run, 10 agent runs per planner) to compare
 the planners' safety. b3 is built for many close interactions per run.
