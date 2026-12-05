@@ -1,4 +1,4 @@
-# Week 7: what the LiDAR sees
+# Month 7: what the LiDAR sees
 
 ## 7a. LiDAR vs physics ground (done, 2026-11-29)
 
