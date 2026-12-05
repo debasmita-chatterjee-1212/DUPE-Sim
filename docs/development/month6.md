@@ -104,7 +104,7 @@ Expected speeds (before uphill slow-down):
 | Agents don't move | Look for `[TerrainDynamics] ... 4 agents` in the launch output; the models must be named like the agents |
 | Robot knocked over by an agent | Possible: agents don't avoid the robot yet. Note the time; it is deterministic |
 
-## Results (laptop, 2026-11-29) — gate passed
+## Results (laptop) — gate passed
 
 | Test | Result |
 | --- | --- |
