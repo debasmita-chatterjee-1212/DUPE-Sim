@@ -1,4 +1,4 @@
-# Week 11: benchmark runner (conditions x seeds, unattended, resumable)
+# Month 14: benchmark runner (conditions x seeds, unattended, resumable)
 
 ## What it does
 
