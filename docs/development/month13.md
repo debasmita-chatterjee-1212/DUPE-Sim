@@ -1,4 +1,4 @@
-# Week 10: the robot navigates on its own perception (baseline B1: nominal MPPI)
+# Month 13: the robot navigates on its own perception (baseline B1: nominal MPPI)
 
 ## What runs
 
